@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>My First Deployed Website</title>
+  <style>
+    :root {
+      --bg: #1e1b4b;
+      --card: #312e81;
+      --ink: #f5f3ff;
+      --muted: #c7d2fe;
+      --accent: #fbbf24;
+      --accent-ink: #1e1b4b;
+      --line: #4f46a5;
+    }
+
+    :root[data-theme="light"] {
+      --bg: #eef2ff;
+      --card: #ffffff;
+      --ink: #1e1b4b;
+      --muted: #4b5280;
+      --accent: #4f46e5;
+      --accent-ink: #ffffff;
+      --line: #c7d2fe;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      font-family: Verdana, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.6;
+      transition: background 0.3s, color 0.3s;
+    }
+
+    .card {
+      background: var(--card);
+      border-radius: 16px;
+      padding: 36px 30px;
+      max-width: 560px;
+      width: 100%;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+    }
+
+    .top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    #greeting { color: var(--accent); font-weight: bold; }
+    h1 { margin: 16px 0 10px; font-size: 2rem; line-height: 1.2; }
+    h2 { margin: 30px 0 10px; font-size: 1.1rem; color: var(--accent); }
+    p { color: var(--muted); margin: 0 0 12px; }
+
+    button {
+      background: var(--accent);
+      color: var(--accent-ink);
+      border: none;
+      padding: 10px 20px;
+      font-size: 15px;
+      font-weight: bold;
+      border-radius: 30px;
+      cursor: pointer;
+    }
+
+    button:hover { opacity: 0.85; }
+
+    button.ghost {
+      background: transparent;
+      color: var(--ink);
+      border: 1px solid var(--line);
+      font-weight: normal;
+    }
+
+    button:focus-visible {
+      outline: 3px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    .row {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    #count { font-size: 2rem; font-weight: bold; min-width: 3ch; }
+    ul { list-style: none; padding: 0; margin: 0; }
+
+    li {
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 10px 14px;
+      margin-bottom: 8px;
+      color: var(--muted);
+    }
+
+    li strong { color: var(--ink); }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <div class="top">
+      <span id="greeting" aria-live="polite">Hello</span>
+      <button class="ghost" id="theme" type="button" aria-pressed="false">Toggle theme</button>
+    </div>
+
+    <h1>My first deployed website</h1>
+    <p>Built with plain HTML, CSS and JavaScript, then published to the web. Replace this text with your own name and story.</p>
+
+    <h2>Try the JavaScript</h2>
+    <div class="row">
+      <span id="count" aria-live="polite">0</span>
+      <button id="plus" type="button">Add one</button>
+      <button class="ghost" id="reset" type="button">Reset</button>
+    </div>
+
+    <h2>What this site uses</h2>
+    <ul>
+      <li><strong>HTML</strong> gives the page its structure.</li>
+      <li><strong>CSS</strong> controls layout, color, and light or dark mode.</li>
+      <li><strong>JavaScript</strong> powers the greeting, counter, and theme toggle.</li>
+    </ul>
+  </main>
+
+  <script>
+    const greeting = document.getElementById("greeting");
+    const hour = new Date().getHours();
+    greeting.textContent =
+      hour < 12 ? "Good morning" : hour < 18 ? "Good afternoon" : "Good evening";
+
+    let count = 0;
+    const countDisplay = document.getElementById("count");
+
+    document.getElementById("plus").addEventListener("click", function () {
+      countDisplay.textContent = String(++count);
+    });
+
+    document.getElementById("reset").addEventListener("click", function () {
+      count = 0;
+      countDisplay.textContent = String(count);
+    });
+
+    document.getElementById("theme").addEventListener("click", function (event) {
+      const root = document.documentElement;
+      const isLight = root.getAttribute("data-theme") !== "light";
+
+      if (isLight) {
+        root.setAttribute("data-theme", "light");
+      } else {
+        root.removeAttribute("data-theme");
+      }
+
+      event.currentTarget.setAttribute("aria-pressed", String(isLight));
+    });
+  </script>
+</body>
+</html>
